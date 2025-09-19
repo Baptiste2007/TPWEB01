@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <title>Test Balises</title>
+    <style>
+        table,
+        th,
+        td {
+            border: 1px solid #cccccc
+        }
+
+        body {
+            -webkit-animation: colorchange 20s infinite;
+            animation: colorchange 20s infinite;
+        }
+
+        @-webkit-keyframes colorchange {
+            0% {
+                background: #8ebf42;
+            }
+
+            25% {
+                background: #e6ebef;
+            }
+
+            50% {
+                background: #1c87c9;
+            }
+
+            75% {
+                background: #095484;
+            }
+
+            100% {
+                background: #d0e2bc;
+            }
+        }
+
+        @keyframes colorchange {
+            0% {
+                background: #8ebf42;
+            }
+
+            25% {
+                background: #e6ebef;
+            }
+
+            50% {
+                background: #1c87c9;
+            }
+
+            75% {
+                background: #095484;
+            }
+
+            100% {
+                background: #d0e2bc;
+            }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .question {
+            margin-bottom: 15px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+   
+
+
+</head>
+
+<body>
+
+    <center>
+
+        
+
+        <h1>Bienvenue Test de toutes les Balises</h1>
+        <p>Bonjour voici ma premier page HTML,pour tester les balises</p>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbspCVkfI_IJYPEpTu8Qbb9s-FE5sMbdNDbQ&s"
+            alt="Description de l'image" width="400" height="200">
+        <br>
+        <a href="https://fr.pngtree.com/free-nature-picture">Site image</a>
+        <br>
+
+
+        <h3>Emplois du temps des semaine prochaine</h3>
+
+        <!--tableaux -->
+
+        <table>
+            <!--les différentes semaines-->
+            <tr>
+                <th>Jour</th>
+                <th>semaine 1</th>
+                <th>semaine 2</th>
+                <th>semaine 3</th>
+                <th>semaine 4</th>
+                <th>semaine 5</th>
+            </tr>
+
+            <!--ce que je fais le lundi-->
+            <tr>
+                <td>lundi</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>vélo</td>
+                <td>Repos</td>
+                <td>vélo</td>
+            </tr>
+
+            <!--ce que je fais le mardi-->
+            <tr>
+                <td>mardi</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+                <td>Repos</td>
+                <td>vélo</td>
+                <td>Repos</td>
+            </tr>
+
+            <!--ce que je fais le mercredi-->
+            <tr>
+                <td>mercredi</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>Repos</td>
+            </tr>
+
+            <!--ce que je fais le jeudi-->
+            <tr>
+                <td>jeudi</td>
+                <td>vélo</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+
+            </tr>
+
+            <!--ce que je fais le vendredi-->
+            <tr>
+                <td>vendredi</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>vélo</td>
+                <td>vélo</td>
+                <td>vélo</td>
+
+            </tr>
+
+            <!--ce que je fais le samedi-->
+            <tr>
+                <td>samedi</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>Repos</td>
+                <td>Repos</td>
+
+            </tr>
+
+            <!--ce que je fais le dimanche-->
+            <tr>
+                <td>dimanche </td>
+                <td>semi marathon</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+                <td>course à pieds</td>
+
+
+            </tr>
+
+        </table>
+
+
+        <h1>Quiz</h1>
+        <form id="quizForm">
+            <div class="question">
+                <p>1. Combien de sport je pratique ?</p>
+                <label><input type="radio" name="q1" value="a"> 1</label><br>
+                <label><input type="radio" name="q1" value="b"> 3</label><br>
+                <label><input type="radio" name="q1" value="c"> 2</label>
+            </div>
+            <div class="question">
+                <p>2. je fais quoi le mardi semaine 4 ?</p>
+                <label><input type="radio" name="q2" value="a"> Vélo</label><br>
+                <label><input type="radio" name="q2" value="b"> Repos</label><br>
+                <label><input type="radio" name="q2" value="c"> course a pieds</label>
+            </div>
+
+            <div class="question">
+                <p>3. je fais quoi le dimanche semaine 2 ?</p>
+                <label><input type="radio" name="q3" value="a"> semi marathon</label><br>
+                <label><input type="radio" name="q3" value="b"> course à pieds</label><br>
+                <label><input type="radio" name="q3" value="c"> vélo</label>
+            </div>
+
+
+            <button type="button" onclick="checkAnswers()">Valider</button>
+        </form>
+        <div class="result" id="result"></div>
+
+        <script>
+            function checkAnswers() {
+                const answers = {
+                    q1: "c",
+                    q2: "a",
+                    q3: "b"
+                };
+                let score = 0;
+                const form = document.getElementById('quizForm');
+                for (const [question, correctAnswer] of Object.entries(answers)) {
+                    const userAnswer = form.elements[question].value;
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                    }
+                }
+                document.getElementById('result').textContent = `Votre score : ${score}/${Object.keys(answers).length}`;
+            }
+
+        </script>
+    </center>
+
+</body>
+
+</html>
